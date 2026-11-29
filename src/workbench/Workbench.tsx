@@ -312,7 +312,7 @@ export function Workbench({
     setNotice(null);
     setOutcome(null);
     try {
-      const res = await importKey({ armored: live.payload, dryRun: true, allowLegacy: legacy });
+      const res = await importKey({ armored: live.payload, dry_run: true, allow_legacy: legacy });
       setPreview(res);
       setAllowLegacy(legacy);
       setPreviewArmored(res.ok ? live.payload : null);
@@ -329,7 +329,7 @@ export function Workbench({
     setError(null);
     setNotice(null);
     try {
-      const res = await importKey({ armored: previewArmored, dryRun: false, allowLegacy });
+      const res = await importKey({ armored: previewArmored, dry_run: false, allow_legacy: allowLegacy });
       if (!res.ok) {
         setError(res.error ?? "The key was rejected.");
         return;

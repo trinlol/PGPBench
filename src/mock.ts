@@ -177,7 +177,7 @@ export async function import_key(a: { args: ImportRequest }): Promise<ImportPrev
       expired: false,
       can_encrypt: true,
     };
-    if (!a.args.dryRun) keys.push(key);
+    if (!a.args.dry_run) keys.push(key);
     return {
       ok: true,
       error: null,
@@ -201,7 +201,7 @@ export async function import_key(a: { args: ImportRequest }): Promise<ImportPrev
       expired: false,
       can_encrypt: true,
     };
-    if (!a.args.dryRun) keys.push(key);
+    if (!a.args.dry_run) keys.push(key);
     return {
       ok: true,
       error: null,

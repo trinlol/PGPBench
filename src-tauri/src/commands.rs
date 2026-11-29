@@ -53,7 +53,7 @@ pub fn app_init(state: State<AppState>) -> AppResult<serde_json::Value> {
     })
 }
 
-#[tauri::command]
+#[tauri::command(rename_all = "snake_case")]
 pub fn save_settings(
     state: State<AppState>,
     theme: String,
@@ -219,8 +219,10 @@ pub fn generate_key(state: State<AppState>, args: GenerateArgs) -> AppResult<ser
 #[derive(serde::Deserialize)]
 pub struct ImportArgs {
     pub armored: String,
+    #[serde(alias = "dryRun")]
     pub dry_run: bool,
     /// Legacy override for keys without key-flag subpackets (Advanced).
+    #[serde(alias = "allowLegacy")]
     pub allow_legacy: bool,
 }
 

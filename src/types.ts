@@ -53,7 +53,7 @@ export interface KeyDetails {
   warnings: string[];
 }
 
-/** What `import_key({ dryRun: true })` shows before the user confirms. */
+/** What `import_key({ dry_run: true })` shows before the user confirms. */
 export interface ImportPreview {
   ok: boolean;
   /** Hard-reject reason when `ok` is false. */
@@ -69,9 +69,9 @@ export interface ImportPreview {
 
 export interface ImportRequest {
   armored: string;
-  dryRun: boolean;
+  dry_run: boolean;
   /** Advanced: allow legacy keys without key-flag subpackets. */
-  allowLegacy: boolean;
+  allow_legacy: boolean;
 }
 
 export interface GenerateRequest {

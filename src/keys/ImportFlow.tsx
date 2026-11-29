@@ -58,7 +58,7 @@ export function ImportFlow({
     setError(null);
     setSaved(false);
     try {
-      const result = await importKey({ armored, dryRun: true, allowLegacy: legacy });
+      const result = await importKey({ armored, dry_run: true, allow_legacy: legacy });
       setPreview(result);
       setAllowLegacy(legacy);
     } catch (err) {
@@ -79,7 +79,7 @@ export function ImportFlow({
     setSaving(true);
     setError(null);
     try {
-      const result = await importKey({ armored, dryRun: false, allowLegacy });
+      const result = await importKey({ armored, dry_run: false, allow_legacy: allowLegacy });
       if (!result.ok) {
         setPreview(result);
         setError(result.error ?? "The key was rejected.");
